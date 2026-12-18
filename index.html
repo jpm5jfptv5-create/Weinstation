@@ -3,106 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0c0d">
-<title>Weinstation – Depesche</title>
+<meta name="color-scheme" content="light dark">
+<title>Weinstation – Mitteilung</title>
 <style>
 :root{
-  --bg:#0f0c0d; --card:#181315; --card2:#1f191b; --line:#2e2527;
-  --wine:#8c1f33; --wine-hi:#a82a41; --gold:#cfa75e; --gold-dim:rgba(207,167,94,.35);
-  --text:#f3ecdc; --mut:#a89d8c; --ok:#5fcf86; --err:#ff6b60;
-  --oled:#9bd8ff;
+  --bg:#ffffff; --panel:#f5f6f8; --ink:#0b1f3a; --mut:#5d6773; --rule:#d8dce2; --navy:#0b2545; --navy-ink:#ffffff;
+  --ok:#1d6b45; --err:#a32a2a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a111c; --panel:#111a28; --ink:#eef1f5; --mut:#97a2b0; --rule:#243044; --navy:#e8edf4; --navy-ink:#0a111c; --ok:#6fcf97; --err:#f08c8c}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(120% 60% at 50% -10%,#2a1218 0%,var(--bg) 60%);
-  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
-main{max-width:460px;margin:0 auto}
-header{padding:10px 4px 18px}
-.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-h1{font:400 1.9rem/1.15 Georgia,"Times New Roman",serif;margin:6px 0 4px}
-header p{margin:0;color:var(--mut);font-size:.9rem}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-h2{margin:0 0 12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:10px 16px;border-radius:999px;
-  font:inherit;font-size:.95rem;cursor:pointer;min-height:44px;transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--gold-dim)}
-.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--wine);border-color:var(--gold);color:#fff}
-.chip:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs .chip{white-space:nowrap;scroll-snap-align:start}
-#customWrap{margin-top:10px;display:none}
-#customWrap.on{display:block}
-input[type=text],input[type=number],textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;font:inherit;font-size:1rem}
-textarea{resize:vertical;min-height:84px}
-label{display:block;margin:12px 0 6px;font-size:.82rem;color:var(--mut)}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  padding:max(20px,env(safe-area-inset-top)) 22px max(36px,env(safe-area-inset-bottom))}
+main{max-width:34rem;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ink);
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.top span:first-child{font-weight:700}
+.top span:last-child{color:var(--mut);letter-spacing:.12em}
+h1{font:400 2.5rem/1.08 var(--serif);letter-spacing:-.015em;margin:44px 0 14px}
+.lead{margin:0 0 8px;color:var(--mut);font-size:.98rem;max-width:26rem}
+h2{display:flex;gap:1em;align-items:baseline;margin:46px 0 14px;padding-top:14px;border-top:1px solid var(--rule);
+  font:600 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+h2 .no{color:var(--mut);font-weight:400;letter-spacing:.08em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+.pick{display:flex;flex-wrap:wrap;gap:0 24px}
+.pick button{min-height:46px;padding:8px 0 6px;border-bottom:2px solid transparent;color:var(--mut);font-size:.95rem}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed=true],.pick button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+#cats{gap:0 20px}
+
+.paras{list-style:none;margin:0;padding:0;counter-reset:p;border-top:1px solid var(--rule)}
+.paras li{counter-increment:p;border-bottom:1px solid var(--rule)}
+.paras button{display:grid;grid-template-columns:2.4em 1fr 1.4em;align-items:baseline;width:100%;padding:16px 0 16px 0;line-height:1.45}
+.paras button::before{content:counter(p,decimal-leading-zero);color:var(--mut);font-size:.74rem;letter-spacing:.1em}
+.paras button::after{content:"";color:var(--ink)}
+.paras button:hover{background:var(--panel)}
+.paras button[aria-pressed=true]{background:var(--panel);font-weight:500}
+.paras button[aria-pressed=true]::after{content:"\2713";font-size:.9rem}
+.paras button[aria-pressed=true]::before{color:var(--ink)}
+
+label{display:block;margin:20px 0 6px;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 label:first-child{margin-top:0}
-.opts{display:grid;gap:8px}
-.opt{appearance:none;text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:12px 14px;border-radius:12px;
-  font:inherit;font-size:.95rem;cursor:pointer;min-height:48px;line-height:1.35}
-.opt:hover{border-color:var(--gold-dim)}
-.opt[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(0deg,rgba(140,31,51,.35),rgba(140,31,51,.35)),var(--card2)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hidden{display:none}
-.counter{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut);margin-top:6px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:0;
+  padding:12px 14px;font:inherit;font-size:1rem}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.75}
+textarea{resize:vertical;min-height:6.4em;line-height:1.5}
+#customWrap{display:none;margin-top:10px}
+#customWrap.on{display:block}
 
-/* OLED-Vorschau: 21 Zeichen pro Zeile, 4 Zeilen sichtbar wie auf dem echten Display */
-.oledbox{background:#000;border:1px solid #20262b;border-radius:10px;padding:12px 14px;width:calc(21ch + 30px);max-width:100%;
-  font:15px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--oled);margin:0 auto;position:relative;min-height:calc(4 * 1.4em + 24px)}
-.oledbox div{white-space:pre;overflow:hidden}
-.oledmore{position:absolute;right:8px;bottom:5px;font-size:.62rem;color:#5b7f94;font-family:-apple-system,system-ui,sans-serif}
-.oledhead{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);margin-bottom:8px;letter-spacing:.04em}
+.oledmeta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);margin-bottom:10px;letter-spacing:.02em}
+.oled{background:#000;color:#bfe6ff;padding:12px 14px;width:calc(21ch + 30px);max-width:100%;position:relative;border:1px solid var(--rule);
+  font:15px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;min-height:calc(4 * 1.4em + 24px)}
+.oled div{white-space:pre;overflow:hidden}
+.oled .more{position:absolute;right:8px;bottom:4px;font:.62rem var(--sans);color:#6a8da3;letter-spacing:.06em}
+#hint{min-height:1.4em;margin:10px 0 0;font-size:.82rem;color:var(--mut)}
 
-.send{appearance:none;width:100%;min-height:54px;border:1px solid var(--gold);border-radius:14px;background:var(--wine);color:#fff;
-  font:600 1.05rem Georgia,serif;letter-spacing:.04em;cursor:pointer;margin-top:4px;transition:background .15s,transform .05s}
-.send:hover{background:var(--wine-hi)}
-.send:active{transform:scale(.99)}
-.send:disabled{opacity:.6;cursor:default}
-#status{min-height:1.4em;margin:12px 4px 0;font-size:.9rem;text-align:center;color:var(--mut)}
+.send{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:34px;min-height:58px;padding:0 22px;
+  background:var(--navy);color:var(--navy-ink);border:1px solid var(--navy);border-radius:0;
+  font:600 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.send::after{content:"\2192";font-size:1.15rem;letter-spacing:0}
+.send:hover{opacity:.9}
+.send:disabled{opacity:.55;cursor:default}
+#status{min-height:1.5em;margin:14px 0 0;font-size:.9rem;color:var(--mut)}
 #status.ok{color:var(--ok)} #status.err{color:var(--err)}
-footer{margin-top:18px;text-align:center;font-size:.72rem;color:#7d7366}
+.foot{margin:48px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:.7rem;line-height:1.5;color:var(--mut);letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="eyebrow">Weinstation</div>
-    <h1>Depesche senden</h1>
-    <p>Die Nachricht erscheint nach wenigen Sekunden auf dem Display.</p>
-  </header>
+  <div class="top"><span>Weinstation</span><span id="date"></span></div>
+  <h1>Mitteilung an das Display</h1>
+  <p class="lead">Die Mitteilung erscheint nach wenigen Sekunden auf der Weinstation.</p>
 
-  <section aria-labelledby="h-sender">
-    <h2 id="h-sender">Absender</h2>
-    <div class="chips" id="senders"></div>
-    <div id="customWrap"><input type="text" id="customName" placeholder="Name eingeben" maxlength="15" autocomplete="off" aria-label="Eigener Name"></div>
-  </section>
+  <h2><span class="no">01</span>Verfasser</h2>
+  <div class="pick" id="senders"></div>
+  <div id="customWrap"><input type="text" id="customName" placeholder="Name" maxlength="15" autocomplete="off" aria-label="Eigener Name"></div>
 
-  <section aria-labelledby="h-kat">
-    <h2 id="h-kat">Art der Nachricht</h2>
-    <div class="tabs" id="cats" role="tablist"></div>
-    <div id="panel" style="margin-top:14px"></div>
-  </section>
+  <h2><span class="no">02</span>Art der Mitteilung</h2>
+  <div class="pick" id="cats" role="tablist"></div>
 
-  <section aria-labelledby="h-prev">
-    <h2 id="h-prev">So sieht es auf dem Display aus</h2>
-    <div class="oledhead"><span>OLED 128 × 64</span><span id="chars"></span></div>
-    <div class="oledbox" id="oled" aria-live="polite"></div>
-    <div class="counter"><span id="hint"></span><span></span></div>
-  </section>
+  <h2><span class="no">03</span>Wortlaut</h2>
+  <div id="panel"></div>
 
-  <button class="send" id="send" type="button">Absenden</button>
+  <h2><span class="no">04</span>Anzeige auf dem Display</h2>
+  <div class="oledmeta"><span>128 × 64 Pixel, 21 Zeichen je Zeile</span><span id="chars"></span></div>
+  <div class="oled" id="oled" aria-live="polite"></div>
+  <p id="hint"></p>
+
+  <button class="send" id="send" type="button">Zustellen</button>
   <div id="status" role="status"></div>
-  <footer>Weinstation · Übertragung über Google Apps Script</footer>
+  <p class="foot">Vertraulich. Diese Mitteilung ist nicht rechtsverbindlich, die Weinstation übernimmt keine Haftung für Nachschenken.</p>
 </main>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxnutAtTGoe5NSJNGCXOPCnNCqpKH9ptNpTWo9zDJlE56ymWBP5DLfzmMCXDYvIpJs/exec";
 
 const SENDERS = ["Katharina", "Jakob", "Gast"];
+// Die ids gehen unverändert als "category" ans Script
 const CATS = [
   { id: "URTEIL", label: "Urteil", type: "choice", options: [
     "Der Beklagte wird verurteilt, unverzüglich Wein nachzuschenken.",
@@ -110,19 +115,20 @@ const CATS = [
     "Beweisbeschluss: Die Qualität erfordert ein zweites Glas.",
     "Urteil: Feierabend mit sofortiger Wirkung rechtskräftig." ] },
   { id: "TEXT", label: "Mitteilung", type: "text" },
-  { id: "STATUS", label: "Status", type: "choice", options: [
-    "🍷 Feierabend-Modus aktiv",
-    "🔋 Akku leer – bitte Wein/Kaffee einschenken",
-    "🤫 Ruhe vor dem Gericht: Bitte nicht stören",
-    "🎉 Das Wochenende ist offiziell eingeläutet!" ] },
-  { id: "COUNTDOWN", label: "Countdown", type: "countdown" },
-  { id: "WINE", label: "Wein", type: "wine" }
+  { id: "STATUS", label: "Vermerk", type: "choice", options: [
+    "Feierabend-Modus aktiv",
+    "Akku leer – bitte Wein oder Kaffee einschenken",
+    "Ruhe vor dem Gericht: Bitte nicht stören",
+    "Das Wochenende ist offiziell eingeläutet!" ] },
+  { id: "COUNTDOWN", label: "Frist", type: "countdown" },
+  { id: "WINE", label: "Gutachten", type: "wine" }
 ];
 
 const state = { sender: "Katharina", custom: false, cat: "URTEIL", vals: {} };
 try { const s = localStorage.getItem("ws_sender"); if (s) { if (SENDERS.includes(s)) state.sender = s; else { state.custom = true; state.sender = s; } } } catch (e) {}
 
 const $ = (id) => document.getElementById(id);
+$("date").textContent = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 
 /* ---------- Text fürs OLED aufbereiten (gleiche Regeln wie im Sketch) ---------- */
 function oledText(str) {
@@ -155,20 +161,18 @@ function wrap21(text) {
 }
 
 /* ---------- Oberfläche ---------- */
+function textButton(label, pressedAttr, on, handler) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label; b.setAttribute(pressedAttr, String(on)); b.onclick = handler;
+  return b;
+}
 function renderSenders() {
   const box = $("senders"); box.innerHTML = "";
-  for (const n of SENDERS) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = n;
-    b.setAttribute("aria-pressed", String(!state.custom && state.sender === n));
-    b.onclick = () => { state.custom = false; state.sender = n; saveSender(); renderSenders(); update(); };
-    box.appendChild(b);
-  }
-  const o = document.createElement("button");
-  o.type = "button"; o.className = "chip"; o.textContent = "+ Anderer";
-  o.setAttribute("aria-pressed", String(state.custom));
-  o.onclick = () => { state.custom = true; state.sender = $("customName").value.trim() || ""; renderSenders(); $("customName").focus(); update(); };
-  box.appendChild(o);
+  for (const n of SENDERS)
+    box.appendChild(textButton(n, "aria-pressed", !state.custom && state.sender === n,
+      () => { state.custom = false; state.sender = n; saveSender(); renderSenders(); update(); }));
+  box.appendChild(textButton("Anderer …", "aria-pressed", state.custom,
+    () => { state.custom = true; state.sender = $("customName").value.trim(); renderSenders(); $("customName").focus(); update(); }));
   $("customWrap").classList.toggle("on", state.custom);
   if (state.custom && !$("customName").value && state.sender && !SENDERS.includes(state.sender)) $("customName").value = state.sender;
 }
@@ -177,11 +181,8 @@ function saveSender() { try { localStorage.setItem("ws_sender", state.sender); }
 function renderCats() {
   const box = $("cats"); box.innerHTML = "";
   for (const c of CATS) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c.label; b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", String(state.cat === c.id));
-    b.onclick = () => { state.cat = c.id; renderCats(); renderPanel(); update(); };
-    box.appendChild(b);
+    const b = textButton(c.label, "aria-selected", state.cat === c.id, () => { state.cat = c.id; renderCats(); renderPanel(); update(); });
+    b.setAttribute("role", "tab"); box.appendChild(b);
   }
 }
 
@@ -195,27 +196,27 @@ function renderPanel() {
     if (type === "number") { i.type = "number"; i.inputMode = "numeric"; i.min = 1; i.max = 180; } else if (type !== "area") i.type = "text";
     i.value = v[id] || "";
     i.addEventListener("input", () => { v[id] = i.value; update(); });
-    p.append(l, i); return i;
+    p.append(l, i);
   };
   if (c.type === "choice") {
-    const g = document.createElement("div"); g.className = "opts";
+    const ol = document.createElement("ol"); ol.className = "paras";
     if (v.choice == null) v.choice = 0;
     c.options.forEach((t, k) => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = t;
+      const li = document.createElement("li");
+      const b = document.createElement("button"); b.type = "button"; b.textContent = t;
       b.setAttribute("aria-pressed", String(v.choice === k));
-      b.onclick = () => { v.choice = k; g.querySelectorAll(".opt").forEach((x, j) => x.setAttribute("aria-pressed", String(j === k))); update(); };
-      g.appendChild(b);
+      b.onclick = () => { v.choice = k; ol.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", String(j === k))); update(); };
+      li.appendChild(b); ol.appendChild(li);
     });
-    p.appendChild(g);
+    p.appendChild(ol);
   } else if (c.type === "text") {
     field("Text", "text", "Was soll auf dem Display stehen?", 60, "area");
   } else if (c.type === "countdown") {
-    const row = document.createElement("div"); p.appendChild(row);
-    field("Wofür?", "cdName", "z. B. Essen fertig", 25);
-    field("In wie vielen Minuten?", "cdMin", "15", 3, "number");
+    field("Bezeichnung", "cdName", "z. B. Essen fertig", 25);
+    field("Restdauer in Minuten", "cdMin", "15", 3, "number");
   } else if (c.type === "wine") {
-    field("Rebsorte / Jahrgang", "wName", "Pinot Noir 2021", 25);
-    field("Passt zu", "wFood", "Käse und Pasta", 25);
+    field("Rebsorte und Jahrgang", "wName", "Pinot Noir 2021", 25);
+    field("Dazu empfohlen", "wFood", "Käse und Pasta", 25);
   }
 }
 
@@ -225,26 +226,26 @@ function buildMessage() {
   const c = CATS.find((x) => x.id === state.cat), v = state.vals[c.id] || {};
   if (c.type === "choice") return c.options[v.choice || 0];
   if (c.type === "text") return (v.text || "").trim();
-  if (c.type === "countdown") return `⏱️ ${(v.cdName || "").trim() || "Frist"} in ${v.cdMin || "0"} Min!`;
-  if (c.type === "wine") return `🍷 ${(v.wName || "").trim() || "Wein"} | Passt zu: ${(v.wFood || "").trim() || "Gute Laune"}`;
+  if (c.type === "countdown") return `${(v.cdName || "").trim() || "Frist"} in ${v.cdMin || "0"} Min!`;
+  if (c.type === "wine") return `${(v.wName || "").trim() || "Wein"} | Passt zu: ${(v.wFood || "").trim() || "Gute Laune"}`;
   return "";
 }
 
 function update() {
   const sender = currentSender(), msg = buildMessage();
-  const full = oledText(sender ? `${sender}: ${msg}` : msg);
-  const lines = wrap21(full);
+  const raw = sender ? `${sender}: ${msg}` : msg;
+  const full = oledText(raw), lines = wrap21(full);
   const box = $("oled"); box.innerHTML = "";
-  (lines.length ? lines.slice(0, 4) : ["..."]).forEach((t) => { const d = document.createElement("div"); d.textContent = t; box.appendChild(d); });
-  if (lines.length > 4) { const m = document.createElement("span"); m.className = "oledmore"; m.textContent = "scrollt ▾"; box.appendChild(m); }
+  (lines.length ? lines.slice(0, 4) : ["…"]).forEach((t) => { const d = document.createElement("div"); d.textContent = t; box.appendChild(d); });
+  if (lines.length > 4) { const m = document.createElement("span"); m.className = "more"; m.textContent = "scrollt"; box.appendChild(m); }
   $("chars").textContent = full.length + " Zeichen";
-  const dropped = (sender ? `${sender}: ${msg}` : msg).replace(/\s+/g, " ").length - full.length;
-  $("hint").textContent = lines.length > 4 ? lines.length + " Zeilen, das Display scrollt von selbst." : (dropped > 0 ? "Emojis zeigt das Display nicht an." : "");
+  $("hint").textContent = lines.length > 4 ? `${lines.length} Zeilen; das Display scrollt von selbst.`
+    : (raw.replace(/\s+/g, " ").length > full.length ? "Sonderzeichen und Emojis zeigt das Display nicht an." : "");
 }
 
 $("customName").addEventListener("input", () => { state.sender = $("customName").value.trim(); saveSender(); update(); });
 
-/* ---------- Senden ---------- */
+/* ---------- Zustellen ---------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function confirmDelivered(sender, msg) {
   for (let k = 0; k < 4; k++) {
@@ -260,21 +261,21 @@ async function confirmDelivered(sender, msg) {
 
 $("send").addEventListener("click", async () => {
   const sender = currentSender(), msg = buildMessage(), st = $("status"), btn = $("send");
-  if (!sender) { st.className = "err"; st.textContent = "Bitte einen Absender wählen oder eingeben."; return; }
-  if (!msg || (state.cat === "TEXT" && !msg.trim())) { st.className = "err"; st.textContent = "Bitte eine Nachricht eingeben."; return; }
-  btn.disabled = true; btn.textContent = "Wird gesendet …"; st.className = ""; st.textContent = "";
+  if (!sender) { st.className = "err"; st.textContent = "Bitte einen Verfasser wählen oder eintragen."; return; }
+  if (!msg) { st.className = "err"; st.textContent = "Bitte einen Wortlaut eingeben."; return; }
+  btn.disabled = true; btn.textContent = "Wird zugestellt …"; st.className = ""; st.textContent = "";
   try {
     const body = new URLSearchParams({ sender, category: state.cat, message: msg });
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
-    st.textContent = "Gesendet, prüfe Zustellung …";
+    st.textContent = "Abgesendet, Zustellung wird geprüft …";
     const ok = await confirmDelivered(sender, msg);
-    if (ok) { st.className = "ok"; st.textContent = "Zugestellt. Das Display holt sie in wenigen Sekunden ab."; }
-    else { st.className = ""; st.textContent = "Gesendet. Eine Bestätigung kam nicht zurück, schau notfalls in die Tabelle."; }
+    if (ok) { st.className = "ok"; st.textContent = "Zugestellt. Das Display holt die Mitteilung in wenigen Sekunden ab."; }
+    else { st.textContent = "Abgesendet. Eine Bestätigung blieb aus; im Zweifel in der Tabelle nachsehen."; }
     if (state.cat === "TEXT") { (state.vals.TEXT || {}).text = ""; renderPanel(); update(); }
   } catch (e) {
-    st.className = "err"; st.textContent = "Senden fehlgeschlagen. Bist du online?";
+    st.className = "err"; st.textContent = "Zustellung fehlgeschlagen. Besteht eine Internetverbindung?";
   } finally {
-    btn.disabled = false; btn.textContent = "Absenden";
+    btn.disabled = false; btn.textContent = "Zustellen";
   }
 });
 
